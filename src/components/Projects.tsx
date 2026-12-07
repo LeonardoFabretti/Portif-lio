@@ -11,6 +11,8 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$
 
 /** Print do projeto dentro de uma janela de navegador ou de um celular. */
 const ProjectPreview = ({ project }: { project: Project }) => {
+  const url = project.link ?? project.codeLink;
+
   if (project.frame === "mobile") {
     return (
       <div className="relative flex h-full items-center justify-center overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-br from-primary/15 via-card to-card px-6 py-10">
@@ -38,7 +40,7 @@ const ProjectPreview = ({ project }: { project: Project }) => {
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
         </div>
         <div className="min-w-0 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center font-mono text-[11px] text-muted-foreground">
-          {displayUrl(project.link ?? project.codeLink)}
+          {url ? displayUrl(url) : "Prévia do projeto"}
         </div>
       </div>
       <div className="relative overflow-hidden bg-background">
@@ -66,34 +68,37 @@ const Projects = () => (
             Projetos em <span className="text-gradient">destaque</span>
           </>
         }
-        description="Uma seleção de sistemas que desenvolvi do zero. Todos estão publicados e com o código aberto no GitHub."
+        description="Uma seleção de sistemas que desenvolvi do zero."
       />
 
       <div className="space-y-20 sm:space-y-28">
         {projects.map((project, index) => {
           const reversed = index % 2 === 1;
+          const url = project.link ?? project.codeLink;
+          const preview = <ProjectPreview project={project} />;
+
           return (
             <article
               key={project.title}
               className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
               <Reveal className={cn("lg:col-span-7", reversed && "lg:order-2")}>
-                <a
-                  href={project.link ?? project.codeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative block rounded-2xl"
-                  aria-label={
-                    project.link
-                      ? `Abrir ${project.title} em uma nova aba`
-                      : `Abrir o código de ${project.title} no GitHub`
-                  }
-                >
-                  <div className="absolute -inset-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(closest-side,hsl(var(--primary)/0.18),transparent)]" aria-hidden />
-                  <div className="relative">
-                    <ProjectPreview project={project} />
-                  </div>
-                </a>
+                {url ? (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block rounded-2xl"
+                    aria-label={
+                      project.link
+                        ? `Abrir ${project.title} em uma nova aba`
+                        : `Abrir o código de ${project.title} no GitHub`
+                    }
+                  >
+                    <div className="absolute -inset-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(closest-side,hsl(var(--primary)/0.18),transparent)]" aria-hidden />
+                    <div className="relative">{preview}</div>
+                  </a>
+                ) : preview}
               </Reveal>
 
               <Reveal delay={120} className={cn("lg:col-span-5", reversed && "lg:order-1")}>
@@ -103,16 +108,18 @@ const Projects = () => (
                 <h3 className="text-2xl font-bold text-white sm:text-3xl">{project.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{project.summary}</p>
 
-                <ul className="mt-6 space-y-2.5">
-                  {project.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-white/80">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
-                        <Check size={12} strokeWidth={3} />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                {project.highlights.length > 0 && (
+                  <ul className="mt-6 space-y-2.5">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-white/80">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -122,28 +129,32 @@ const Projects = () => (
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow-sm transition-smooth hover:bg-primary-glow hover:shadow-glow"
-                    >
-                      Ver projeto
-                      <ArrowUpRight size={16} className="transition-smooth group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-                    </a>
-                  )}
-                  <a
-                    href={project.codeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white transition-smooth hover:border-primary/60 hover:bg-primary/10"
-                  >
-                    <Github size={16} />
-                    Código
-                  </a>
-                </div>
+                {url && (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/btn inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow-sm transition-smooth hover:bg-primary-glow hover:shadow-glow"
+                      >
+                        Ver projeto
+                        <ArrowUpRight size={16} className="transition-smooth group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                      </a>
+                    )}
+                    {project.codeLink && (
+                      <a
+                        href={project.codeLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white transition-smooth hover:border-primary/60 hover:bg-primary/10"
+                      >
+                        <Github size={16} />
+                        Código
+                      </a>
+                    )}
+                  </div>
+                )}
               </Reveal>
             </article>
           );

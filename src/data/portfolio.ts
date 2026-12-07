@@ -26,7 +26,7 @@ import javascriptIcon from "@/assets/javascript.png";
 
 import royalCutImg from "@/assets/royal-cut.webp";
 import sistemaReservasImg from "@/assets/sistema-reservas.png";
-import sistemaAgendamentoImg from "@/assets/sistema-agendamento.png";
+import nottaImg from "@/assets/notta.webp";
 import cardapioImg from "@/assets/cardapio.png";
 
 export const profile = {
@@ -129,9 +129,9 @@ export type Project = {
   highlights: string[];
   tags: string[];
   image: string;
-  /** endereço do projeto publicado; sem ele, o cartão mostra só o botão do código */
+  /** Endereços públicos para abrir o projeto ou consultar o código. */
   link?: string;
-  codeLink: string;
+  codeLink?: string;
   /** "mobile" mostra o print dentro de um celular, "desktop" dentro de uma janela de navegador */
   frame: "desktop" | "mobile";
 };
@@ -154,19 +154,21 @@ export const projects: Project[] = [
     frame: "desktop",
   },
   {
-    title: "Sistema de Agendamento",
+    title: "Notta: transcrição e resumo de reuniões com IA",
     summary:
-      "Agendamento de serviços com área do cliente e painel administrativo. Simula um fluxo real e pode ser adaptado para barbearias, clínicas e outros prestadores.",
-    highlights: [
-      "Cliente escolhe serviço, data e horário",
-      "Painel admin com lista e status de cada agendamento",
-      "Confirmação e cancelamento direto no dashboard",
-      "Regras de negócio e código organizados por página",
+      "Sistema que transcreve reuniões e gera, logo depois que a chamada termina, o resumo, as decisões, as tarefas com responsável e prazo, e o que cada pessoa disse. Funciona como extensão do Chrome (Google Meet e Microsoft Teams) e como programa para Windows, que grava qualquer aplicativo de reunião. Projeto pessoal, do zero, em fase de testes.",
+    highlights: [],
+    tags: [
+      "TypeScript",
+      "Preact",
+      "Electron",
+      "Extensão do Chrome (Manifest V3)",
+      "Gemini",
+      "Claude",
+      "Web Audio API",
+      "IndexedDB",
     ],
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: sistemaAgendamentoImg,
-    link: "https://leonardofabretti.github.io/Sistema-de-Agendamento/",
-    codeLink: "https://github.com/LeonardoFabretti/Sistema-de-Agendamento",
+    image: nottaImg,
     frame: "desktop",
   },
   {
