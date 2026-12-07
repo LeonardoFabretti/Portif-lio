@@ -106,7 +106,7 @@ const Projects = () => (
                   {String(index + 1).padStart(2, "0")} <span className="text-white/30">/ {String(projects.length).padStart(2, "0")}</span>
                 </p>
                 <h3 className="text-2xl font-bold text-white sm:text-3xl">{project.title}</h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{project.summary}</p>
+                <p className="mt-4 whitespace-pre-line leading-relaxed text-muted-foreground">{project.summary}</p>
 
                 {project.highlights.length > 0 && (
                   <ul className="mt-6 space-y-2.5">

@@ -156,7 +156,7 @@ export const projects: Project[] = [
   {
     title: "Notta: transcrição e resumo de reuniões com IA",
     summary:
-      "Sistema que transcreve reuniões e gera, logo depois que a chamada termina, o resumo, as decisões, as tarefas com responsável e prazo, e o que cada pessoa disse. Funciona como extensão do Chrome (Google Meet e Microsoft Teams) e como programa para Windows, que grava qualquer aplicativo de reunião. Projeto pessoal, do zero, em fase de testes.",
+      "O Notta transcreve reuniões e usa IA para organizar o que ficou decidido. Ao fim da chamada, você tem um resumo, as falas por participante e uma lista de tarefas com responsáveis e prazos.\n\nEle funciona como extensão do Chrome para Google Meet e Microsoft Teams. A versão para Windows grava o áudio do computador e do microfone, permitindo transcrever reuniões em outros aplicativos. Desenvolvi o Notta do zero como projeto pessoal, e ele está em fase de testes.",
     highlights: [],
     tags: [
       "TypeScript",
