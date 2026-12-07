@@ -163,8 +163,6 @@ export const projects: Project[] = [
       "Preact",
       "Electron",
       "Extensão do Chrome (Manifest V3)",
-      "Gemini",
-      "Claude",
       "Web Audio API",
       "IndexedDB",
     ],
