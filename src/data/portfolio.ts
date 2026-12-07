@@ -35,9 +35,10 @@ export const profile = {
   tagline: "Sites · Sistemas · Automação",
   email: "leonardofabretti3@gmail.com",
   whatsappNumber: "5511985347632",
+  whatsappMessage: "Olá, Leonardo! Vi seu portfólio e gostaria de conversar sobre um projeto.",
 };
 
-export const whatsappLink = `https://wa.me/${profile.whatsappNumber}`;
+export const whatsappLink = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`;
 
 export type SocialLink = {
   icon: LucideIcon;
